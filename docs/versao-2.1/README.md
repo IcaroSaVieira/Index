@@ -1,0 +1,61 @@
+# Versão 2.1 — estado e pendências
+
+## Direção desta versão
+
+- Backend e armazenamento: Google Sheets e Google Drive.
+- Firebase: migração pausada; a branch `desenvolvimento-base` não deve usar
+  SDK, configuração, autenticação ou chamadas Firebase.
+- E-mails: registrados na coluna `email` da aba `Usuarios`, associados ao
+  usuário do site.
+- Publicação: concluída no GitHub Pages e na implantação Apps Script.
+
+## Concluído
+
+- A interface desta branch contém o campo de e-mail, a navegação Geral/Posts/
+  Reviews e os ícones novos.
+- `gs/Code.gs` prepara a coluna `Usuarios.email` sem reposicionar os dados e
+  pede o e-mail no primeiro login de uma conta que ainda não o tem na planilha;
+  grava o valor depois de validar as credenciais antigas.
+- `gs/Posts.gs` contém o filtro de posts autorais e retorna o avatar da conta.
+- `gs/Reviews.gs` retorna o avatar da conta.
+- O Apps Script de produção foi atualizado para a versão 11 e mantém o mesmo
+  endereço público e as permissões da implantação existente.
+- A branch `desenvolvimento-base` foi integrada à `main`; o estado publicado não
+  usa o fluxo Firebase. A tag `v2.1` marca a publicação e a correção do PWA será
+  marcada como `v2.1.1`.
+- A página oficial e os recursos estáticos foram conferidos por HTTP depois da
+  publicação.
+
+## E-mails de contas antigas
+
+- O e-mail não é copiado em lote do Firebase. Cada usuário de uma conta antiga
+  sem e-mail na planilha informa seu e-mail no primeiro login; o servidor
+  verifica usuário e senha e grava em `Usuarios.email`.
+- Novos cadastros continuam sujeitos ao código de convite configurado no Apps
+  Script. O valor atual é um exemplo e impede cadastro até o responsável defini-lo
+  diretamente no editor do Apps Script.
+
+## Pendências visuais
+
+- **Rodapé mobile:** a cápsula compacta com ícones foi publicada na `v2.1.1`.
+  Na `v2.1.2`, alinhei o botão `+` à mesma base e ajustei o menu de criação para
+  abrir logo acima dele.
+- **Desktop:** as três opções de feed apareciam no final do conteúdo. Corrigi a
+  ordem do HTML na branch `desenvolvimento-base` para colocá-las antes da lista
+  de posts no feed e na página de reviews.
+- **Primeiro acesso no celular:** a primeira abertura mostrou uma mistura entre
+  a interface antiga e a nova: o botão de perfil apareceu como “Menu” e a barra
+  inferior não apareceu. Entrar no próprio perfil e sair fez a interface
+  atualizar corretamente. A correção agora força uma atualização do service
+  worker e recarrega uma página já controlada quando a versão nova assume o
+  controle. A proteção foi publicada na versão `v2.1.1`; ainda falta confirmar
+  o resultado em um celular real.
+
+A correção desktop está pronta. A proteção para o primeiro acesso mobile está
+implementada e aguarda conferência depois da publicação.
+
+## Proteções de dados e publicação
+
+- A alteração da coluna `email` é aditiva; não renomeie abas ou colunas atuais.
+- Não copie chaves, código de convite, tokens ou dados reais da planilha para o
+  Git. Para futuras alterações do Apps Script, preserve configurações privadas.
